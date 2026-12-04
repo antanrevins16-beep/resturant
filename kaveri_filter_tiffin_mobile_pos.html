@@ -1,0 +1,1094 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaveri Filter &amp; Tiffin — Counter POS &amp; Billing</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#592100',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#78350F',
+        'light-on-primary-container': '#FFA072',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE932C',
+        'light-on-secondary-container': '#663500',
+        'light-tertiary': '#003650',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#004E71',
+        'light-on-tertiary-container': '#87BEE7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#221A16',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#E6D7D1',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1EB',
+        'light-surface-container': '#FBEBE4',
+        'light-surface-container-high': '#F5E5DF',
+        'light-surface-container-highest': '#EFDFD9',
+        'light-on-surface': '#221A16',
+        'light-surface-variant': '#F7DDD3',
+        'light-on-surface-variant': '#54433C',
+        'light-outline': '#87736A',
+        'light-outline-variant': '#DAC1B7',
+        'light-inverse-surface': '#382E2B',
+        'light-inverse-on-surface': '#FEEDE7',
+        'light-inverse-primary': '#FFB693',
+        'dark-primary': '#FFB693',
+        'dark-on-primary': '#561F00',
+        'dark-primary-container': '#78350F',
+        'dark-on-primary-container': '#FFA072',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#D97707',
+        'dark-on-secondary-container': '#3C1C00',
+        'dark-tertiary': '#95CDF6',
+        'dark-on-tertiary': '#00344D',
+        'dark-tertiary-container': '#004E71',
+        'dark-on-tertiary-container': '#87BEE7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#19120E',
+        'dark-on-background': '#EFDFD9',
+        'dark-surface': '#19120E',
+        'dark-surface-dim': '#19120E',
+        'dark-surface-bright': '#413733',
+        'dark-surface-container-lowest': '#140D0A',
+        'dark-surface-container-low': '#221A16',
+        'dark-surface-container': '#261E1A',
+        'dark-surface-container-high': '#312824',
+        'dark-surface-container-highest': '#3C332F',
+        'dark-on-surface': '#EFDFD9',
+        'dark-surface-variant': '#54433C',
+        'dark-on-surface-variant': '#DAC1B7',
+        'dark-outline': '#A28C83',
+        'dark-outline-variant': '#54433C',
+        'dark-inverse-surface': '#EFDFD9',
+        'dark-inverse-on-surface': '#382E2B',
+        'dark-inverse-primary': '#944A23',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Work Sans"', 'sans-serif'],
+        'label': ['"Work Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Outfit:wght@600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top App Shell Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-sm">
+        <!-- Brand Mark -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">coffee</span>
+            </div>
+            <div>
+              <h1 class="font-headline text-title-lg text-light-on-surface leading-tight" data-design-text-token="title-lg">Kaveri Filter &amp; Tiffin</h1>
+              <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Counter POS &amp; Kitchen Billing</p>
+            </div>
+          </div>
+          <span class="md:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm">Counter Open</span>
+          </span>
+        </div>
+
+        <!-- Workspace Tabs -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full md:w-auto">
+          <div role="tablist" aria-label="Workspace sections" class="grid grid-cols-3 md:inline-flex items-center gap-gutter-xs p-1 rounded-xl md:rounded-full bg-light-surface-container border border-light-outline-variant w-full md:w-auto">
+            <button role="tab" id="tab-order" aria-selected="true" aria-controls="panel-order" tabindex="0" data-tab-target="order" class="workspace-tab inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-2 rounded-lg md:rounded-full bg-light-primary text-light-on-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">point_of_sale</span>
+              <span data-design-text-token="label-lg">Order &amp; Bill</span>
+            </button>
+            <button role="tab" id="tab-manage" aria-selected="false" aria-controls="panel-manage" tabindex="-1" data-tab-target="manage" class="workspace-tab inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-2 rounded-lg md:rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-high font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span>
+              <span data-design-text-token="label-lg">Manage Menu</span>
+            </button>
+            <button role="tab" id="tab-sales" aria-selected="false" aria-controls="panel-sales" tabindex="-1" data-tab-target="sales" class="workspace-tab inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-2 rounded-lg md:rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-high font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+              <span data-design-text-token="label-lg">Monthly Sales</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg pb-28 lg:pb-gutter-xl">
+
+      <!-- PANEL 1: ORDER & BILL -->
+      <section role="tabpanel" id="panel-order" aria-labelledby="tab-order" class="workspace-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left: Menu Selection (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <!-- Search & Category Filter Row -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Menu categories">
+              <button type="button" data-category="All" class="cat-pill px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">All Items</span>
+              </button>
+              <button type="button" data-category="Tiffin" class="cat-pill px-3.5 py-1.5 rounded-full bg-light-surface-container-high text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Tiffin</span>
+              </button>
+              <button type="button" data-category="Snacks" class="cat-pill px-3.5 py-1.5 rounded-full bg-light-surface-container-high text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Snacks</span>
+              </button>
+              <button type="button" data-category="Beverages" class="cat-pill px-3.5 py-1.5 rounded-full bg-light-surface-container-high text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Beverages</span>
+              </button>
+            </div>
+
+            <!-- Search Input -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full sm:w-56">
+              <span class="material-symbols-outlined absolute left-3 text-light-outline text-title-md pointer-events-none" aria-hidden="true">search</span>
+              <input id="menu-search" type="search" placeholder="Search idly, dosa..." class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-lowest pl-9 pr-3.5 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+            </label>
+          </div>
+
+          <!-- Tap Instruction Hint -->
+          <div class="flex items-center justify-between gap-gutter-sm px-1">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Tap a Dish to Add</h2>
+            <span id="menu-count-label" class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">5 dishes available</span>
+          </div>
+
+          <!-- Menu Grid -->
+          <div id="pos-menu-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-md items-stretch">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Right: Live Bill Panel (5 cols on desktop) -->
+        <aside id="desktop-bill-aside" class="hidden lg:flex lg:col-span-5 sticky top-24 flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm overflow-hidden">
+          <div id="bill-panel-mount" class="flex flex-col">
+            <!-- Rendered by JS -->
+          </div>
+        </aside>
+      </section>
+
+      <!-- PANEL 2: MANAGE MENU (CRUD) -->
+      <section role="tabpanel" id="panel-manage" aria-labelledby="tab-manage" class="workspace-panel hidden flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Manage Menu</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Add, edit, or remove dishes. Changes update the live billing counter immediately.</p>
+          </div>
+          <button id="btn-open-add-dish" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change ease-state-change self-start sm:self-auto">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Add Dish</span>
+          </button>
+        </div>
+
+        <div id="crud-menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- PANEL 3: MONTHLY SALES REPORT -->
+      <section role="tabpanel" id="panel-sales" aria-labelledby="tab-sales" class="workspace-panel hidden flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Monthly Sales Report</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">December 2026 counter performance and settled UPI &amp; cash bills.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-md self-start" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-md">Dec 2026</span>
+          </span>
+        </div>
+
+        <!-- KPI Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Monthly Revenue</h3>
+              <span class="font-label text-label-md text-on-success-container bg-success-container px-2.5 py-0.5 rounded-full" data-design-text-token="label-md">+14.2%</span>
+            </header>
+            <div>
+              <p id="kpi-revenue" class="font-mono text-display-md-mobile lg:text-display-md text-light-on-surface tabular-nums" data-design-text-token="display-md">₹1,84,250</p>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Includes live settled bills today</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Total Orders</h3>
+              <span class="material-symbols-outlined text-light-secondary text-title-lg" aria-hidden="true">receipt_long</span>
+            </header>
+            <div>
+              <p id="kpi-orders" class="font-mono text-display-md-mobile lg:text-display-md text-light-on-surface tabular-nums" data-design-text-token="display-md">2,140</p>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Avg. bill value ₹86</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Top Selling Dish</h3>
+              <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">local_fire_department</span>
+            </header>
+            <div>
+              <p class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Ghee Masala Dosa</p>
+              <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">642 plates served this month</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Weekly Revenue Chart + Recent Bills -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Weekly Breakdown Bar Chart -->
+          <article class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Weekly Revenue Trend</h3>
+              <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">In ₹ thousands</span>
+            </header>
+            <div class="grid grid-cols-4 gap-gutter-md items-end h-48 pt-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">₹41k</span>
+                <div class="w-full max-w-14 bg-light-secondary-container rounded-t-md h-24"></div>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Week 1</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">₹46k</span>
+                <div class="w-full max-w-14 bg-light-secondary-container rounded-t-md h-28"></div>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Week 2</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">₹44k</span>
+                <div class="w-full max-w-14 bg-light-secondary-container rounded-t-md h-24"></div>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Week 3</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-label-md text-light-primary tabular-nums" data-design-text-token="label-md">₹53k</span>
+                <div class="w-full max-w-14 bg-light-primary rounded-t-md h-36"></div>
+                <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Week 4</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Recent Settled Bills -->
+          <article class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Recent Settled Bills</h3>
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Live log</span>
+            </header>
+            <div id="recent-bills-list" class="flex flex-col divide-y divide-light-outline-variant">
+              <!-- Rendered by JS -->
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Checkout Bar (hidden on lg+) -->
+    <div id="mobile-cart-bar" class="lg:hidden bg-light-primary text-light-on-primary px-gutter-md py-3 shadow-lg border-t border-light-primary-container flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col">
+        <span id="mobile-bar-count" class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">0 items in bill</span>
+        <span id="mobile-bar-total" class="font-mono text-mono-lg text-light-on-primary tabular-nums" data-design-text-token="mono-lg">₹0</span>
+      </div>
+      <button id="btn-open-mobile-bill" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-lg active:scale-95 transition-transform">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+        <span data-design-text-token="label-lg">View Bill &amp; Pay</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 1: MOBILE BILL SHEET -->
+  <dialog id="modal-mobile-bill" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-0 w-full max-w-md shadow-xl backdrop:bg-light-inverse-surface/60">
+    <div id="mobile-bill-mount" class="flex flex-col"></div>
+  </dialog>
+
+  <!-- MODAL 2: PAY NOW QR CODE -->
+  <dialog id="modal-qr-pay" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="qr-modal-title" class="rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-0 w-full max-w-md shadow-xl backdrop:bg-light-inverse-surface/60">
+    <header class="flex items-start justify-between gap-gutter-md p-gutter-lg border-b border-light-outline-variant">
+      <div>
+        <h2 id="qr-modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Scan &amp; Pay via UPI</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Kaveri Filter &amp; Tiffin • kaveritiffin@upi</p>
+      </div>
+      <button type="button" data-close-modal="modal-qr-pay" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-gutter-lg flex flex-col items-center gap-gutter-md text-center">
+      <div class="p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+        <!-- Crisp SVG UPI QR Code -->
+        <svg viewBox="0 0 120 120" class="w-44 h-44 text-light-on-surface" role="img" aria-label="UPI Payment QR Code">
+          <rect width="120" height="120" fill="none"></rect>
+          <rect x="8" y="8" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"></rect>
+          <rect x="18" y="18" width="12" height="12" fill="currentColor"></rect>
+          <rect x="80" y="8" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"></rect>
+          <rect x="90" y="18" width="12" height="12" fill="currentColor"></rect>
+          <rect x="8" y="80" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"></rect>
+          <rect x="18" y="90" width="12" height="12" fill="currentColor"></rect>
+          <rect x="48" y="12" width="8" height="8" fill="currentColor"></rect>
+          <rect x="64" y="12" width="8" height="8" fill="currentColor"></rect>
+          <rect x="48" y="28" width="16" height="8" fill="currentColor"></rect>
+          <rect x="12" y="48" width="8" height="16" fill="currentColor"></rect>
+          <rect x="28" y="56" width="16" height="8" fill="currentColor"></rect>
+          <rect x="52" y="48" width="16" height="16" rx="2" fill="currentColor"></rect>
+          <rect x="76" y="48" width="12" height="8" fill="currentColor"></rect>
+          <rect x="96" y="52" width="16" height="12" fill="currentColor"></rect>
+          <rect x="48" y="72" width="8" height="16" fill="currentColor"></rect>
+          <rect x="64" y="76" width="16" height="8" fill="currentColor"></rect>
+          <rect x="88" y="72" width="8" height="16" fill="currentColor"></rect>
+          <rect x="104" y="76" width="8" height="8" fill="currentColor"></rect>
+          <rect x="52" y="96" width="20" height="8" fill="currentColor"></rect>
+          <rect x="80" y="96" width="12" height="16" fill="currentColor"></rect>
+          <rect x="100" y="96" width="12" height="12" fill="currentColor"></rect>
+        </svg>
+      </div>
+      <div>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Amount Payable (incl. 5% GST)</p>
+        <p id="qr-amount-display" class="font-mono text-display-md-mobile text-light-primary tabular-nums" data-design-text-token="display-md-mobile">₹0</p>
+      </div>
+    </div>
+    <footer class="flex items-center justify-end gap-gutter-sm p-gutter-lg border-t border-light-outline-variant bg-light-surface-container-low rounded-b-xl">
+      <button type="button" data-close-modal="modal-qr-pay" class="px-gutter-md py-2.5 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-lg">
+        <span data-design-text-token="label-lg">Cancel</span>
+      </button>
+      <button id="btn-confirm-paid" type="button" class="inline-flex items-center gap-1.5 px-gutter-lg py-2.5 rounded-full bg-success text-on-success font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-lg">Mark as Paid</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- MODAL 3: PRINT BILL THERMAL RECEIPT PREVIEW -->
+  <dialog id="modal-print-bill" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="receipt-modal-title" class="rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-0 w-full max-w-md shadow-xl backdrop:bg-light-inverse-surface/60">
+    <header class="flex items-start justify-between gap-gutter-md p-gutter-lg border-b border-light-outline-variant">
+      <div>
+        <h2 id="receipt-modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Counter Receipt Preview</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Ready for 80mm thermal kitchen printer</p>
+      </div>
+      <button type="button" data-close-modal="modal-print-bill" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div id="receipt-preview-body" class="p-gutter-lg font-mono text-mono-md text-light-on-surface bg-light-surface-container-low">
+      <!-- Rendered by JS -->
+    </div>
+    <footer class="flex items-center justify-end gap-gutter-sm p-gutter-lg border-t border-light-outline-variant bg-light-surface-container-lowest rounded-b-xl">
+      <button type="button" data-close-modal="modal-print-bill" class="px-gutter-md py-2.5 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-lg">
+        <span data-design-text-token="label-lg">Close</span>
+      </button>
+      <button id="btn-send-printer" type="button" class="inline-flex items-center gap-1.5 px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+        <span data-design-text-token="label-lg">Send to Printer</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- MODAL 4: ADD / EDIT DISH (CRUD) -->
+  <dialog id="modal-dish-form" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="dish-form-title" class="rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-0 w-full max-w-md shadow-xl backdrop:bg-light-inverse-surface/60">
+    <form id="dish-crud-form">
+      <header class="flex items-start justify-between gap-gutter-md p-gutter-lg border-b border-light-outline-variant">
+        <div>
+          <h2 id="dish-form-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Add New Dish</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Updates the live counter menu immediately.</p>
+        </div>
+        <button type="button" data-close-modal="modal-dish-form" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container-high">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <input type="hidden" id="dish-id-input">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Dish Name</span>
+          <input id="dish-name-input" type="text" required placeholder="e.g. Rava Dosa" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Price (₹)</span>
+            <input id="dish-price-input" type="number" min="1" required placeholder="65" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-light-on-surface">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Category</span>
+            <select id="dish-category-input" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface">
+              <option value="Tiffin">Tiffin</option>
+              <option value="Snacks">Snacks</option>
+              <option value="Beverages">Beverages</option>
+            </select>
+          </label>
+        </div>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Short Description</span>
+          <input id="dish-desc-input" type="text" placeholder="Served with coconut chutney &amp; sambar" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Dish Photo</span>
+          <select id="dish-image-input" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface">
+            <option value="../../images/dish_idly.jpg">Steamed Idly Photo</option>
+            <option value="../../images/dish_poori.jpg">Poori Masala Photo</option>
+            <option value="../../images/dish_dosa.jpg">Masala Dosa Photo</option>
+            <option value="../../images/dish_coffee.jpg">Filter Coffee Photo</option>
+            <option value="../../images/dish_vada.jpg">Medu Vada Photo</option>
+          </select>
+        </label>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm p-gutter-lg border-t border-light-outline-variant bg-light-surface-container-low rounded-b-xl">
+        <button type="button" data-close-modal="modal-dish-form" class="px-gutter-md py-2.5 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button type="submit" class="px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Save Dish</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed top-20 right-4 z-50 px-gutter-md py-3 rounded-full bg-light-inverse-surface text-light-inverse-on-surface shadow-lg flex items-center gap-2">
+    <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-label text-label-md" data-design-text-token="label-md">Updated</span>
+  </div>
+
+  <script data-stitch-original-script="7ee0e76e14fc0814===../../images/dish_idly.jpg|||6c7dd29295150063===../../images/dish_poori.jpg|||93728bdf1d7cd6b6===../../images/dish_dosa.jpg|||fd378d60b26fae6f===../../images/dish_coffee.jpg|||8245c621e0c85760===../../images/dish_vada.jpg|||93728bdf1d7cd6b6===../../images/dish_dosa.jpg">
+    (function () {
+      const STORAGE_KEY = 'kaveri_pos_state_v1';
+
+      const defaultMenu = [
+        { id: 'd1', name: 'Steamed Idly (2 pcs)', price: 50, category: 'Tiffin', desc: 'Soft rice cakes with sambar & chutney', image: 'https://lh3.googleusercontent.com/aida/ALJJyrCKrZXl4CuZTAzIW7RFe28DttSuHcAWdB-e1TuL6K0tYC31NNehgqba-GNl0rcmfC8aDliXqth5WfUhULh4o9REZUHZBxf313vG8W7TNLXLv4fjyoBmgdp7BLtXCc7k5RuuMYRnWkUW-iGvrtnReOO6KQNB72xb6oCewijkZDEXzXxVBVYiGfT-Y1dEjLb7ZDBZjyXZSEcPludr231kVECmP_G8R2B-6vjphRHb3xbPiBY' },
+        { id: 'd2', name: 'Poori Masala (3 pcs)', price: 75, category: 'Tiffin', desc: 'Fluffy wheat poori with potato bhaji', image: 'https://lh3.googleusercontent.com/aida/ALJJyrAx3dhr5LkPmh4twOm1udYXmwHHue8bdLFdJmO45gcF4zBFEZ9CKp1woROKK85e8iBYWCMLDSGzaGzwnB1RFh0RdWanK5vje1B1Z2tXarn3Y53_u7b3hdS6Kl_xqBHccXZjOSBDYX3V48AnaSAaxlNdEd7PgsJ4Hl1WsP6yUjYLE36lb2UaADowaGD7fLwDGEa5g_6GqJ9G_N8Z2WhY_Y0lBEwk4EB5J9hhk6_uJ16zd-Hv5VM' },
+        { id: 'd3', name: 'Ghee Masala Dosa', price: 95, category: 'Tiffin', desc: 'Crispy golden roast with spiced potato', image: 'https://lh3.googleusercontent.com/aida/ALJJyrAjw0-eQZ5Q4qMj08IatQWYUvOxhfBD1pc6tf3FhVI_9w0iJWeMMwbcLtvUHkMmAgPq5PJLovNtvW-Ez9ljSxLKkf5Bfd-WQxYgzXipiUyt2E4V44yucOoZpoKQnwAJF5vIc8Za0YMl5eIbW5H1VqMelUwTOgLysPnCAqi0_72w6Dx3wON47ixMryN2Lx2NSXOLrM6k9Xg_oqkxwP2ge11jx1fiKoLp0ldQNMlQNJLUwjH16g' },
+        { id: 'd4', name: 'Filter Coffee', price: 40, category: 'Beverages', desc: 'Traditional brass-davara degree coffee', image: 'https://lh3.googleusercontent.com/aida/ALJJyrDKlBZEv9bu4pfqQLVSsAwKLSDJi0ylakWDxWIIsr48SZ-GYec6Fd6Nhk99PAbFj01RSr2VY2gnXwz3eFxfz0Qh5rANplRUfdcyr_JX1oGwELVlTDFuc4cxDp0jKIz49yjDeWDCcRjoQeBjeNWWl6UY4xdTyBVXOJCGGv_fl4GHwJ3eR20eJmqpbeedE6K7kNB0FAKmu6DOYAW5tj5ZAlY0q-QOAXaD-SUpkIo0nDVm6Hu4sEw' },
+        { id: 'd5', name: 'Medu Vada (2 pcs)', price: 55, category: 'Snacks', desc: 'Crispy urad dal fritters with chutney', image: 'https://lh3.googleusercontent.com/aida/ALJJyrAx_BprqHsTKkSLfsPaC8x3wUkjUt4TOpL9at4t-cBNjZgv85Aa1Q6pcsdBYkGSTk3u5X8uVG-iX8dsVcyAdRxN8fK9hanNtIM2sBXdTkSlT2-xEZn9_jcBOUFcaq21Xnu2P1f4RjJa9fSZBRb_xIWeyAzUy1JoLME1WV9slffwg-mjw9lr4fVRGq0yjNjafzdPwuK9Oo_stm5F-IYfjfMG08xwaFIDfegbeitYfrqAutY-RQ' }
+      ];
+
+      const defaultSales = {
+        revenue: 184250,
+        orders: 2140,
+        recentBills: [
+          { billNo: 'INV-1041', itemsSummary: '2x Ghee Masala Dosa, 2x Filter Coffee', total: 284, method: 'UPI QR', time: '09:42 AM' },
+          { billNo: 'INV-1040', itemsSummary: '3x Steamed Idly, 1x Medu Vada', total: 215, method: 'UPI QR', time: '09:28 AM' },
+          { billNo: 'INV-1039', itemsSummary: '1x Poori Masala, 1x Filter Coffee', total: 121, method: 'Cash', time: '09:15 AM' }
+        ]
+      };
+
+      let state = {
+        menu: defaultMenu,
+        cart: [
+          { id: 'd3', qty: 1 },
+          { id: 'd4', qty: 2 }
+        ],
+        billNo: 1042,
+        category: 'All',
+        search: '',
+        sales: defaultSales
+      };
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.menu) && parsed.menu.length) {
+            state = Object.assign(state, parsed);
+          }
+        }
+      } catch (e) {}
+
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast-banner');
+        const text = document.getElementById('toast-message');
+        if (!toast || !text) return;
+        text.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+      }
+
+      function getCartDetails() {
+        const items = [];
+        let subtotal = 0;
+        let totalQty = 0;
+        state.cart.forEach(entry => {
+          const dish = state.menu.find(m => m.id === entry.id);
+          if (dish && entry.qty > 0) {
+            const lineTotal = dish.price * entry.qty;
+            subtotal += lineTotal;
+            totalQty += entry.qty;
+            items.push({ dish, qty: entry.qty, lineTotal });
+          }
+        });
+        const gst = Math.round(subtotal * 0.05);
+        const total = subtotal + gst;
+        return { items, subtotal, gst, total, totalQty };
+      }
+
+      function addToCart(dishId) {
+        const existing = state.cart.find(c => c.id === dishId);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({ id: dishId, qty: 1 });
+        }
+        const dish = state.menu.find(m => m.id === dishId);
+        persist();
+        renderAll();
+        if (dish) showToast(`Added ${dish.name} to bill`);
+      }
+
+      function updateQty(dishId, delta) {
+        const idx = state.cart.findIndex(c => c.id === dishId);
+        if (idx === -1) return;
+        state.cart[idx].qty += delta;
+        if (state.cart[idx].qty <= 0) {
+          state.cart.splice(idx, 1);
+        }
+        persist();
+        renderAll();
+      }
+
+      function clearCart() {
+        state.cart = [];
+        persist();
+        renderAll();
+        showToast('Cart cleared');
+      }
+
+      function renderMenuGrid() {
+        const grid = document.getElementById('pos-menu-grid');
+        const countLabel = document.getElementById('menu-count-label');
+        if (!grid) return;
+
+        const filtered = state.menu.filter(item => {
+          const matchCat = state.category === 'All' || item.category === state.category;
+          const q = state.search.trim().toLowerCase();
+          const matchSearch = !q || item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+          return matchCat && matchSearch;
+        });
+
+        if (countLabel) {
+          countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'dish' : 'dishes'} available`;
+        }
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg text-center">
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">No dishes match your filter. Try another category or add one in Manage Menu.</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(item => {
+          const cartItem = state.cart.find(c => c.id === item.id);
+          const qtyBadge = cartItem && cartItem.qty > 0
+            ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-mono text-label-md shadow-sm tabular-nums" data-design-text-token="label-md">${cartItem.qty} in bill</span>`
+            : '';
+
+          return `
+            <div
+              role="button"
+              tabindex="0"
+              data-dish-id="${item.id}"
+              data-component-id="card-interactive-2"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="pos-dish-card relative bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-sm shadow-sm hover:border-light-primary hover:shadow-md active:scale-[0.98] transition-transform duration-state-change ease-state-change cursor-pointer flex flex-col justify-between gap-gutter-sm h-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            >
+              <div class="relative w-full h-36 rounded-md overflow-hidden bg-light-surface-container">
+                <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+                ${qtyBadge}
+              </div>
+              <div class="px-1 pb-1 flex items-end justify-between gap-gutter-sm">
+                <div class="min-w-0">
+                  <h3 class="font-headline text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">${item.name}</h3>
+                  <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">${item.desc}</p>
+                </div>
+                <span class="font-mono text-mono-md text-light-primary shrink-0 tabular-nums" data-design-text-token="mono-md">₹${item.price}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.pos-dish-card').forEach(card => {
+          card.addEventListener('click', () => addToCart(card.dataset.dishId));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              addToCart(card.dataset.dishId);
+            }
+          });
+        });
+      }
+
+      function buildBillMarkup(isMobileModal) {
+        const { items, subtotal, gst, total, totalQty } = getCartDetails();
+        const closeBtn = isMobileModal
+          ? `<button type="button" data-close-modal="modal-mobile-bill" aria-label="Close bill" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container-high"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span></button>`
+          : '';
+
+        const itemsHtml = items.length === 0
+          ? `<div class="py-10 px-gutter-md text-center flex flex-col items-center gap-2">
+               <span class="material-symbols-outlined text-display-md text-light-outline" aria-hidden="true">shopping_basket</span>
+               <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tap any dish on the menu to start a new bill.</p>
+             </div>`
+          : items.map(({ dish, qty, lineTotal }) => `
+              <div class="flex items-center justify-between gap-gutter-sm py-2.5">
+                <div class="min-w-0 flex-1">
+                  <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">${dish.name}</p>
+                  <p class="font-mono text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">₹${dish.price} × ${qty}</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-qty-id="${dish.id}" data-qty-delta="-1" aria-label="Decrease ${dish.name}" class="qty-btn w-7 h-7 rounded-full bg-light-surface-container-high text-light-on-surface flex items-center justify-center hover:bg-light-surface-container-highest">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">remove</span>
+                  </button>
+                  <span class="w-6 text-center font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">${qty}</span>
+                  <button type="button" data-qty-id="${dish.id}" data-qty-delta="1" aria-label="Increase ${dish.name}" class="qty-btn w-7 h-7 rounded-full bg-light-surface-container-high text-light-on-surface flex items-center justify-center hover:bg-light-surface-container-highest">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add</span>
+                  </button>
+                </div>
+                <span class="w-14 text-right font-mono text-mono-md text-light-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">₹${lineTotal}</span>
+              </div>
+            `).join('');
+
+        return `
+          <header class="p-gutter-md border-b border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Current Bill #INV-${state.billNo}</h2>
+              <p class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">${totalQty} ${totalQty === 1 ? 'item' : 'items'} • Dine-in Counter</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" class="action-clear-cart px-3 py-1.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md hover:bg-light-error hover:text-light-on-error transition-colors ${items.length === 0 ? 'opacity-45 pointer-events-none' : ''}">
+                <span data-design-text-token="label-md">Clear Cart</span>
+              </button>
+              ${closeBtn}
+            </div>
+          </header>
+
+          <div class="px-gutter-md divide-y divide-light-outline-variant max-h-72 overflow-y-auto">
+            ${itemsHtml}
+          </div>
+
+          <div class="p-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between font-body text-body-md text-light-on-surface-variant">
+              <span data-design-text-token="body-md">Subtotal</span>
+              <span class="font-mono tabular-nums" data-design-text-token="mono-md">₹${subtotal}</span>
+            </div>
+            <div class="flex items-center justify-between font-body text-body-md text-light-on-surface-variant">
+              <span data-design-text-token="body-md">GST (5%)</span>
+              <span class="font-mono tabular-nums" data-design-text-token="mono-md">₹${gst}</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+              <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Total Payable</span>
+              <span class="font-mono text-mono-lg text-light-primary tabular-nums" data-design-text-token="mono-lg">₹${total}</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm pt-2">
+              <button type="button" class="action-print-bill inline-flex items-center justify-center gap-1.5 px-gutter-md py-3 rounded-full bg-light-surface-container-high text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-highest ${items.length === 0 ? 'opacity-45 pointer-events-none' : ''}">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+                <span data-design-text-token="label-lg">Print Bill</span>
+              </button>
+              <button type="button" class="action-pay-now inline-flex items-center justify-center gap-1.5 px-gutter-md py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container ${items.length === 0 ? 'opacity-45 pointer-events-none' : ''}">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+                <span data-design-text-token="label-lg">Pay Now</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function bindBillActions(container) {
+        container.querySelectorAll('.qty-btn').forEach(btn => {
+          btn.addEventListener('click', () => updateQty(btn.dataset.qtyId, Number(btn.dataset.qtyDelta)));
+        });
+        container.querySelectorAll('.action-clear-cart').forEach(btn => {
+          btn.addEventListener('click', clearCart);
+        });
+        container.querySelectorAll('.action-pay-now').forEach(btn => {
+          btn.addEventListener('click', openQrModal);
+        });
+        container.querySelectorAll('.action-print-bill').forEach(btn => {
+          btn.addEventListener('click', openPrintModal);
+        });
+        container.querySelectorAll('[data-close-modal]').forEach(btn => {
+          btn.addEventListener('click', () => document.getElementById(btn.dataset.closeModal).close());
+        });
+      }
+
+      function renderBillPanels() {
+        const desktopMount = document.getElementById('bill-panel-mount');
+        const mobileMount = document.getElementById('mobile-bill-mount');
+        if (desktopMount) {
+          desktopMount.innerHTML = buildBillMarkup(false);
+          bindBillActions(desktopMount);
+        }
+        if (mobileMount) {
+          mobileMount.innerHTML = buildBillMarkup(true);
+          bindBillActions(mobileMount);
+        }
+
+        const { total, totalQty } = getCartDetails();
+        const barCount = document.getElementById('mobile-bar-count');
+        const barTotal = document.getElementById('mobile-bar-total');
+        if (barCount) barCount.textContent = `${totalQty} ${totalQty === 1 ? 'item' : 'items'} in bill`;
+        if (barTotal) barTotal.textContent = `₹${total}`;
+      }
+
+      function renderCrudGrid() {
+        const grid = document.getElementById('crud-menu-grid');
+        if (!grid) return;
+
+        grid.innerHTML = state.menu.map(item => `
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex items-start gap-gutter-md">
+              <img src="${item.image}" alt="${item.name}" class="w-20 h-20 rounded-md object-cover shrink-0 bg-light-surface-container">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">${item.name}</h3>
+                  <span class="font-mono text-mono-md text-light-primary shrink-0 tabular-nums" data-design-text-token="mono-md">₹${item.price}</span>
+                </div>
+                <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">${item.category}</span>
+                <p class="mt-1.5 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">${item.desc}</p>
+              </div>
+            </div>
+            <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <button type="button" data-edit-id="${item.id}" class="btn-edit-dish inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-md hover:bg-light-surface-container-highest">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">edit</span>
+                <span data-design-text-token="label-md">Edit</span>
+              </button>
+              <button type="button" data-delete-id="${item.id}" class="btn-delete-dish inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md hover:bg-light-error hover:text-light-on-error transition-colors">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">delete</span>
+                <span data-design-text-token="label-md">Delete</span>
+              </button>
+            </footer>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('.btn-edit-dish').forEach(btn => {
+          btn.addEventListener('click', () => openDishForm(btn.dataset.editId));
+        });
+        grid.querySelectorAll('.btn-delete-dish').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.deleteId;
+            state.menu = state.menu.filter(m => m.id !== id);
+            state.cart = state.cart.filter(c => c.id !== id);
+            persist();
+            renderAll();
+            showToast('Dish removed from menu');
+          });
+        });
+      }
+
+      function renderSales() {
+        const revEl = document.getElementById('kpi-revenue');
+        const ordEl = document.getElementById('kpi-orders');
+        const listEl = document.getElementById('recent-bills-list');
+        if (revEl) revEl.textContent = `₹${state.sales.revenue.toLocaleString('en-IN')}`;
+        if (ordEl) ordEl.textContent = state.sales.orders.toLocaleString('en-IN');
+        if (listEl) {
+          listEl.innerHTML = state.sales.recentBills.slice(0, 6).map(b => `
+            <div class="py-3 flex items-center justify-between gap-gutter-sm">
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">${b.billNo} • ${b.method}</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">${b.itemsSummary}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">₹${b.total}</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">${b.time}</p>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      function openQrModal() {
+        const { total } = getCartDetails();
+        if (total <= 0) return;
+        const mobileModal = document.getElementById('modal-mobile-bill');
+        if (mobileModal && mobileModal.open) mobileModal.close();
+        document.getElementById('qr-amount-display').textContent = `₹${total}`;
+        document.getElementById('modal-qr-pay').showModal();
+      }
+
+      function openPrintModal() {
+        const { items, subtotal, gst, total } = getCartDetails();
+        if (items.length === 0) return;
+        const mobileModal = document.getElementById('modal-mobile-bill');
+        if (mobileModal && mobileModal.open) mobileModal.close();
+        const body = document.getElementById('receipt-preview-body');
+        body.innerHTML = `
+          <div class="flex flex-col gap-2">
+            <div class="text-center border-b border-dashed border-light-outline pb-2">
+              <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">KAVERI FILTER &amp; TIFFIN</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Bill #INV-${state.billNo} • Counter Receipt</p>
+            </div>
+            <div class="flex flex-col gap-1 py-2 border-b border-dashed border-light-outline">
+              ${items.map(i => `
+                <div class="flex justify-between gap-2 tabular-nums">
+                  <span>${i.qty}x ${i.dish.name}</span>
+                  <span>₹${i.lineTotal}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="flex justify-between tabular-nums text-light-on-surface-variant">
+              <span>Subtotal</span><span>₹${subtotal}</span>
+            </div>
+            <div class="flex justify-between tabular-nums text-light-on-surface-variant">
+              <span>GST (5%)</span><span>₹${gst}</span>
+            </div>
+            <div class="flex justify-between tabular-nums font-semibold text-title-md text-light-on-surface pt-1 border-t border-dashed border-light-outline">
+              <span>GRAND TOTAL</span><span>₹${total}</span>
+            </div>
+          </div>
+        `;
+        document.getElementById('modal-print-bill').showModal();
+      }
+
+      function openDishForm(editId) {
+        const title = document.getElementById('dish-form-title');
+        const idInput = document.getElementById('dish-id-input');
+        const nameInput = document.getElementById('dish-name-input');
+        const priceInput = document.getElementById('dish-price-input');
+        const catInput = document.getElementById('dish-category-input');
+        const descInput = document.getElementById('dish-desc-input');
+        const imgInput = document.getElementById('dish-image-input');
+
+        if (editId) {
+          const dish = state.menu.find(m => m.id === editId);
+          if (!dish) return;
+          title.textContent = 'Edit Dish';
+          idInput.value = dish.id;
+          nameInput.value = dish.name;
+          priceInput.value = dish.price;
+          catInput.value = dish.category;
+          descInput.value = dish.desc;
+          imgInput.value = dish.image;
+        } else {
+          title.textContent = 'Add New Dish';
+          idInput.value = '';
+          nameInput.value = '';
+          priceInput.value = '';
+          catInput.value = 'Tiffin';
+          descInput.value = '';
+          imgInput.value = 'https://lh3.googleusercontent.com/aida/ALJJyrAjw0-eQZ5Q4qMj08IatQWYUvOxhfBD1pc6tf3FhVI_9w0iJWeMMwbcLtvUHkMmAgPq5PJLovNtvW-Ez9ljSxLKkf5Bfd-WQxYgzXipiUyt2E4V44yucOoZpoKQnwAJF5vIc8Za0YMl5eIbW5H1VqMelUwTOgLysPnCAqi0_72w6Dx3wON47ixMryN2Lx2NSXOLrM6k9Xg_oqkxwP2ge11jx1fiKoLp0ldQNMlQNJLUwjH16g';
+        }
+        document.getElementById('modal-dish-form').showModal();
+      }
+
+      function renderAll() {
+        renderMenuGrid();
+        renderBillPanels();
+        renderCrudGrid();
+        renderSales();
+      }
+
+      // Tab Switching
+      document.querySelectorAll('.workspace-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.tabTarget;
+          document.querySelectorAll('.workspace-tab').forEach(t => {
+            const active = t.dataset.tabTarget === target;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.tabIndex = active ? 0 : -1;
+            t.classList.toggle('bg-light-primary', active);
+            t.classList.toggle('text-light-on-primary', active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          document.querySelectorAll('.workspace-panel').forEach(p => {
+            p.classList.toggle('hidden', p.id !== `panel-${target}`);
+            p.classList.toggle('flex', p.id === `panel-${target}` && target !== 'order');
+          });
+        });
+      });
+
+      // Category Filter
+      document.querySelectorAll('.cat-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          state.category = pill.dataset.category;
+          document.querySelectorAll('.cat-pill').forEach(p => {
+            const active = p.dataset.category === state.category;
+            p.classList.toggle('bg-light-primary', active);
+            p.classList.toggle('text-light-on-primary', active);
+            p.classList.toggle('bg-light-surface-container-high', !active);
+            p.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          renderMenuGrid();
+        });
+      });
+
+      // Search Input
+      document.getElementById('menu-search').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderMenuGrid();
+      });
+
+      // Mobile Bill Drawer Trigger
+      document.getElementById('btn-open-mobile-bill').addEventListener('click', () => {
+        document.getElementById('modal-mobile-bill').showModal();
+      });
+
+      // Confirm QR Paid
+      document.getElementById('btn-confirm-paid').addEventListener('click', () => {
+        const { items, total } = getCartDetails();
+        if (items.length === 0) return;
+        const summary = items.map(i => `${i.qty}x ${i.dish.name}`).join(', ');
+        state.sales.revenue += total;
+        state.sales.orders += 1;
+        state.sales.recentBills.unshift({
+          billNo: `INV-${state.billNo}`,
+          itemsSummary: summary,
+          total,
+          method: 'UPI QR',
+          time: 'Just now'
+        });
+        state.billNo += 1;
+        state.cart = [];
+        persist();
+        document.getElementById('modal-qr-pay').close();
+        renderAll();
+        showToast(`Payment ₹${total} recorded!`);
+      });
+
+      // Send to Printer
+      document.getElementById('btn-send-printer').addEventListener('click', () => {
+        document.getElementById('modal-print-bill').close();
+        showToast(`Receipt #INV-${state.billNo} sent to counter printer`);
+      });
+
+      // Add Dish Button
+      document.getElementById('btn-open-add-dish').addEventListener('click', () => openDishForm(null));
+
+      // Save Dish CRUD Form
+      document.getElementById('dish-crud-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('dish-id-input').value;
+        const name = document.getElementById('dish-name-input').value.trim();
+        const price = Number(document.getElementById('dish-price-input').value);
+        const category = document.getElementById('dish-category-input').value;
+        const desc = document.getElementById('dish-desc-input').value.trim() || 'Freshly prepared South Indian special';
+        const image = document.getElementById('dish-image-input').value;
+
+        if (!name || !price) return;
+
+        if (id) {
+          const existing = state.menu.find(m => m.id === id);
+          if (existing) {
+            existing.name = name;
+            existing.price = price;
+            existing.category = category;
+            existing.desc = desc;
+            existing.image = image;
+          }
+          showToast(`Updated ${name}`);
+        } else {
+          state.menu.push({
+            id: 'd' + Date.now(),
+            name,
+            price,
+            category,
+            desc,
+            image
+          });
+          showToast(`Added ${name} to menu`);
+        }
+
+        persist();
+        document.getElementById('modal-dish-form').close();
+        renderAll();
+      });
+
+      // Close modal buttons
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => document.getElementById(btn.dataset.closeModal).close());
+      });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>
